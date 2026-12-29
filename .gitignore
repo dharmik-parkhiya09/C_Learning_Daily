@@ -1,0 +1,9 @@
+.idea/
+cmake-build-*/
+build/
+*.exe
+*.out
+*.o
+*.obj
+*.dll
+*.so
