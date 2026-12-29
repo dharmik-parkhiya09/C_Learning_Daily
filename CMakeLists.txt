@@ -1,13 +1,26 @@
+
 cmake_minimum_required(VERSION 3.20)
 
 project(C_Practice C)
 
 set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
 
-file(GLOB SOURCES CONFIGURE_DEPENDS "*.c")
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+        "${CMAKE_SOURCE_DIR}/*.c")
 
 foreach(SOURCE ${SOURCES})
-    get_filename_component(NAME ${SOURCE} NAME_WE)
-    add_executable(${NAME} "${SOURCE}"
-            pointers.c)
+
+    if(SOURCE MATCHES "/(cmake-build[^/]*|build|CMakeFiles)/")
+        continue()
+    endif()
+
+    file(RELATIVE_PATH NAME "${CMAKE_SOURCE_DIR}" "${SOURCE}")
+
+    string(REGEX REPLACE "\\.c$" "" NAME "${NAME}")
+    string(REPLACE "/" "_" NAME "${NAME}")
+    string(REPLACE " " "_" NAME "${NAME}")
+
+    add_executable(${NAME} "${SOURCE}")
+
 endforeach()
