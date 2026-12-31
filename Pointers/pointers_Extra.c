@@ -31,5 +31,14 @@ int main(void) {
     // Count Vowels
     char str[100] = "Dharmik Parkhiya";
     printf("Vowels is : %d\n", countVowels(str));
+
+    // Pointer to Pointer
+    int x = 10;
+    int *ptr = &x;
+    int **ptr1 = &ptr;
+
+    **ptr1 = 20;
+    printf("Value is  : %d %d %d",x,*ptr,**ptr1);
+
     return 0;
 }
