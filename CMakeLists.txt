@@ -21,6 +21,7 @@ foreach(SOURCE ${SOURCES})
     string(REPLACE "/" "_" NAME "${NAME}")
     string(REPLACE " " "_" NAME "${NAME}")
 
-    add_executable(${NAME} "${SOURCE}")
+    add_executable(${NAME} "${SOURCE}"
+            Pointers/pointers_Extra.c)
 
 endforeach()
